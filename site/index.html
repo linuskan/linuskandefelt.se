@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linus Kandefelt – content, sociala medier och AI-verktyg</title>
+<meta name="description" content="Linus Kandefelt gör content som folk stannar för och bygger AI-verktyg som tar bort det tråkiga jobbet: dashboards, reels-byggare, lokalisering och idéflöden.">
+<link rel="canonical" href="https://linuskandefelt.se/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#03203D">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="Linus Kandefelt">
+<meta property="og:title" content="Linus Kandefelt – content, sociala medier och AI-verktyg">
+<meta property="og:description" content="Content som folk stannar för, och AI-verktyg som tar bort det tråkiga jobbet.">
+<meta property="og:url" content="https://linuskandefelt.se/">
+<meta property="og:image" content="https://linuskandefelt.se/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://linuskandefelt.se/#site","url":"https://linuskandefelt.se/","name":"Linus Kandefelt","inLanguage":"sv-SE","publisher":{"@id":"https://linuskandefelt.se/#linus"}},{"@type":"ProfilePage","@id":"https://linuskandefelt.se/#page","url":"https://linuskandefelt.se/","name":"Linus Kandefelt","inLanguage":"sv-SE","dateModified":"2026-12-10","isPartOf":{"@id":"https://linuskandefelt.se/#site"},"mainEntity":{"@id":"https://linuskandefelt.se/#linus"}},{"@type":"Person","@id":"https://linuskandefelt.se/#linus","name":"Linus Kandefelt","jobTitle":"Content- och AI-specialist","url":"https://linuskandefelt.se/","image":"https://linuskandefelt.se/portratt.webp","description":"Linus Kandefelt arbetar med content och sociala medier och bygger AI-verktyg för contentteam: dashboards, videoverktyg, lokaliseringsflöden och idéflöden.","knowsAbout":["Content marketing","Sociala medier","SEO","Webbutveckling","AI-automation","Dashboards"],"knowsLanguage":["sv","en"],"sameAs":["https://www.linkedin.com/in/linus-kandefelt/","https://www.instagram.com/linuskan","https://www.tiktok.com/@linuskandefelt"]}]}</script>
+<link rel="preload" href="climate-crisis.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="portratt.webp" as="image" fetchpriority="high">
+<style>
+@font-face{font-family:"Climate Crisis";src:url(climate-crisis.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+/* Plan: två blå som bär allt, isvit text, rött bara på små detaljer; vänsterställt, ett statement-typsnitt i jätteformat. */
+:root{--navy:#03203D;--blue:#639CC5;--red:#EB2F33;--white:#F2F5F8;--navy2:#0A3158;
+--display:"Climate Crisis","Arial Black",system-ui,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--dw:400;--dsz:.62;--dtrk:-.02em;--dstyle:normal;--gut:clamp(16px,4vw,56px);color-scheme:dark}
+@property --gbg{syntax:"<color>";inherits:true;initial-value:#03203D}
+@property --gfg{syntax:"<color>";inherits:true;initial-value:#F2F5F8}
+@property --gbig{syntax:"<color>";inherits:true;initial-value:#639CC5}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--gbg);color:var(--white);font:400 1.0625rem/1.55 var(--body);overflow-x:clip;transition:--gbg .7s ease,--gfg .7s ease,--gbig .7s ease}
+[data-scene]{background:var(--bg);color:var(--fg);padding:clamp(72px,12vw,160px) var(--gut);position:relative;z-index:1}
+[data-scene="navy"]{--bg:#03203D;--fg:#F2F5F8;--big:#639CC5}
+[data-scene="blue"]{--bg:#639CC5;--fg:#03203D;--big:#F2F5F8}
+html.js [data-scene]{background:transparent;--bg:var(--gbg);--fg:var(--gfg);--big:var(--gbig)}
+h1,h2,h3,p{margin:0}
+.name,.bigword,.band,.contact h2{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dtrk)}
+h2{font:700 clamp(2rem,4.6vw,3.4rem)/1.05 var(--body);letter-spacing:-.03em;text-wrap:balance}
+h3{font:700 clamp(1.3rem,2.4vw,1.9rem)/1.15 var(--body);letter-spacing:-.015em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fg,#F2F5F8);outline-offset:4px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.iris{position:fixed;inset:0;z-index:0;background:var(--blue);clip-path:circle(0px at 50% 50%);pointer-events:none;visibility:hidden}
+.tr{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--red);pointer-events:none;z-index:60;opacity:0;will-change:transform}
+@media (hover:none){.tr{display:none}}
+</style>
+<div class="iris" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="-25%" y="-45%" width="150%" height="190%" color-interpolation-filters="sRGB"><feFlood flood-color="#808080" result="n"/><feImage id="lensmap" x="0" y="0" width="10" height="10" preserveAspectRatio="none" result="m"/><feMerge result="d"><feMergeNode in="n"/><feMergeNode in="m"/></feMerge><feDisplacementMap id="lensdisp" in="SourceGraphic" in2="d" scale="0" xChannelSelector="R" yChannelSelector="G" result="w"/><feGaussianBlur id="lensblur" in="w" stdDeviation="1.2" result="b"/><feComponentTransfer in="b" result="s"><feFuncA type="linear" slope="5" intercept="-2"/></feComponentTransfer><feComposite in="s" in2="m" operator="in" result="inside"/><feComposite in="SourceGraphic" in2="m" operator="out" result="outside"/><feComposite in="outside" in2="inside" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/></filter></svg>
+
+<style>
+.hero>.top{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--gut);font-size:.9375rem}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:flex-end}
+.top a{text-decoration:none;border-bottom:1px solid transparent}
+.top a:hover{border-bottom-color:var(--red)}
+.top strong::after{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--red);margin-left:.4em}
+.hero{min-height:min(100svh,900px);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(16px,2.4vw,28px);padding-top:84px;padding-bottom:clamp(40px,6vw,72px);overflow:clip}
+.hero>*{position:relative;z-index:1}
+.hero>.layer{position:absolute;z-index:0;pointer-events:none;will-change:transform;opacity:calc(var(--o,1)*var(--fade,1))}
+.hero>.layer.front{z-index:2}
+.l-disc{width:min(70vw,760px);aspect-ratio:1;border-radius:50%;background:var(--navy2);right:-10vw;top:6%}
+.l-ring{width:clamp(70px,11vw,160px);aspect-ratio:1;border-radius:50%;border:clamp(8px,1.2vw,16px) solid var(--blue);right:min(46vw,640px);top:14%}
+.l-sun{width:clamp(44px,7vw,96px);aspect-ratio:1;border-radius:50%;background:var(--blue);left:44%;top:40%}
+html.js .l-sun{visibility:hidden}
+.l-pip{width:clamp(14px,1.6vw,22px);aspect-ratio:1;border-radius:50%;background:var(--red);left:30%;top:22%}
+.l-dots{--o:.45;width:clamp(110px,15vw,200px);aspect-ratio:1;left:-2vw;top:24%;background:radial-gradient(circle,var(--white) 2px,transparent 2.5px) 0 0/18px 18px}
+.hero>.l-me{opacity:1;right:max(-3vw,-40px);bottom:0;height:min(94%,860px);width:auto;max-width:none;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
+@media (max-width:700px){.hero{min-height:0;padding-top:min(104vw,470px)}.hero>.l-me{height:auto;width:min(96vw,440px);right:-8vw;bottom:auto;top:56px}.l-disc{width:120vw;right:-40vw;top:2%}.l-ring{right:auto;left:8vw;top:120px}.l-sun{left:14vw;top:250px}.l-pip{left:30vw;top:96px}.l-dots{top:300px}.hero>.top{padding-top:14px;font-size:.875rem}.top nav{gap:4px 16px}}
+.hello{font-size:clamp(1.05rem,2vw,1.4rem);max-width:30ch}
+.name{font-size:calc(clamp(3.4rem,15.4vw,15rem)*var(--nsz,.8));line-height:.9;font-style:var(--dstyle)}
+.name span.line{display:block;width:max-content;white-space:nowrap}
+.ch{display:inline-block;will-change:transform}
+.herofoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+.herofoot p{max-width:38ch;font-size:clamp(1.05rem,1.6vw,1.25rem)}
+</style>
+<header class="hero" data-scene="navy" id="top">
+  <div class="top">
+    <a href="#top"><strong>Linus Kandefelt</strong></a>
+    <nav aria-label="Huvudmeny"><a href="#vad-jag-gor">Vad jag gör</a><a href="#byggen">Byggen</a><a href="#kontakt">Kontakt</a></nav>
+  </div>
+  <div class="layer l-disc" data-speed=".38"></div>
+  <div class="layer l-dots" data-speed=".12"></div>
+  <img class="layer l-me" data-speed="-.08" src="portratt.webp" fetchpriority="high" decoding="async" alt="Porträtt av Linus Kandefelt" width="1000" height="1250">
+  <div class="layer front l-ring" data-speed="-.32"></div>
+  <div class="layer front l-pip" data-speed="-.5"></div>
+  <div class="layer front l-sun" data-speed="-.18"></div>
+  <p class="hello">Hej, trevligt att träffas. Jag heter</p>
+  <h1 class="name" data-lens aria-label="Linus Kandefelt"><span class="line" data-split>Linus</span> <span class="line" data-split>Kandefelt</span></h1>
+  <div class="herofoot">
+    <p>Jag jobbar med content och sociala medier, och bygger AI-verktyg vid sidan av.</p>
+  </div>
+</header>
+
+<style>
+.say{min-height:min(70svh,640px);display:flex;flex-direction:column;justify-content:center}
+.say p.big{font:400 clamp(1.6rem,4.5vw,4.1rem)/1.24 var(--display);letter-spacing:.05em;word-spacing:.14em;max-width:min(100%,1320px)}
+.say p.big.split::after{content:none}
+.say p.big .last{white-space:nowrap}
+.say p.big:not(.split)::after,.say p.big .last::after{content:"";display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--red);margin-left:.18em}
+</style>
+<main>
+<section class="say" data-scene="blue">
+  <p class="big" data-words data-lens>Jag gör content som folk stannar för. Och bygger AI-verktyg som ger dig tid att njuta av innehållet</p>
+</section>
+
+<style>
+.pin{padding-left:0;padding-right:0}
+.pinhead{padding:0 var(--gut)}
+.track{display:flex;gap:clamp(20px,4vw,64px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none;padding:8px var(--gut) 24px}
+.panel{flex:0 0 min(84vw,880px);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vw,24px)}
+.panel .bigword{font-size:calc(clamp(4.5rem,17vw,15rem)*var(--dsz));line-height:.9;font-style:var(--dstyle);color:var(--big);will-change:transform;white-space:nowrap}
+.panel h3{max-width:22ch}
+.panel p{max-width:42ch}
+html.js .pin.is-pinned{padding-top:0;padding-bottom:0}
+html.js .pin.is-pinned .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,4vh,48px)}
+html.js .pin.is-pinned .track{overflow:visible;width:max-content;padding-bottom:8px;will-change:transform}
+html.js .pin.is-pinned .panel{flex-basis:min(74vw,880px)}
+.bar{height:3px;background:color-mix(in srgb,var(--fg) 22%,transparent);margin:0 var(--gut);border-radius:9px;overflow:hidden;display:none}
+.bar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+html.js .pin.is-pinned .bar{display:block}
+</style>
+<section class="pin" data-scene="navy" id="vad-jag-gor">
+  <div class="stick">
+    <div class="pinhead">
+      <h2>Vad jag kan göra</h2>
+    </div>
+    <div class="track" tabindex="0" aria-label="Fyra områden, bläddra i sidled">
+      <article class="panel"><div class="bigword" data-lens aria-hidden="true">Content</div><h3>Reels, karuseller och texter som folk stannar för</h3><p>Från idé och manus till klipp, textning och caption. Jag vet vad som får tummen att sluta scrolla.</p></article>
+      <article class="panel"><div class="bigword" data-lens aria-hidden="true">SEO</div><h3>Sidor som hittas av dem som letar</h3><p>Sökordsanalys, struktur och texter som svarar på frågor folk faktiskt ställer.</p></article>
+      <article class="panel"><div class="bigword" data-lens aria-hidden="true">Webb</div><h3>Sajter som går att förstå på tio sekunder</h3><p>Landningssidor med tydlig tanke och lite show. Den här sidan är ett exempel.</p></article>
+      <article class="panel"><div class="bigword" data-lens aria-hidden="true">AI</div><h3>Verktyg som tar bort det tråkiga</h3><p>Dashboards som uppdaterar sig själva, video som textas automatiskt och innehåll som lokaliseras till flera språk.</p></article>
+    </div>
+    <div class="bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<style>
+.svc{overflow:clip}
+.bands{margin:0 calc(var(--gut)*-1) clamp(40px,7vw,96px);display:grid;gap:4px;user-select:none}
+.band{white-space:nowrap;font-size:calc(clamp(3rem,10vw,9rem)*var(--dsz));line-height:1.05;font-style:var(--dstyle);will-change:transform}
+.band::before{content:attr(data-t)}
+.band.out{color:transparent;-webkit-text-stroke:2px var(--fg)}
+.band.fill{color:var(--big)}
+.svchead{display:grid;gap:14px;max-width:60ch;margin-bottom:clamp(28px,4vw,56px)}
+.cards{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(16px,2.4vw,32px);perspective:1200px}
+.card{position:relative;padding:22px 22px 24px;border-radius:26px;background:var(--navy);color:var(--white);border:1px solid rgba(242,245,248,.28);display:flex;flex-direction:column;gap:12px;transform-style:preserve-3d;transform:translate3d(var(--dx,0px),var(--dy,0px),0) rotate(var(--dr,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));overflow:hidden;will-change:transform}
+.card.ease{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,-40%),rgba(99,156,197,.5),transparent 60%);pointer-events:none}
+.card>*{transform:translateZ(36px)}
+.card .art{display:block;width:100%;height:auto;border-radius:14px;background:var(--navy2);margin-bottom:6px;font-family:var(--body)}
+.card p{font-size:.9688rem;line-height:1.5}
+.soon{margin-top:clamp(28px,4vw,48px);font-weight:600;max-width:44ch}
+.soon::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--red);margin-right:.6em}
+.card h3{font-size:clamp(1.35rem,2vw,1.6rem);line-height:1.1;transform:translateZ(64px)}
+.card .state{margin-top:auto;align-self:flex-start;font-size:.8125rem;padding:.35em .8em;border-radius:99px;background:rgba(242,245,248,.12)}
+.card .state::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--red);margin-right:.5em}
+</style>
+<section class="svc" data-scene="blue" id="byggen">
+  <div class="bands" aria-hidden="true">
+    <div class="band out" data-dir="-1" data-t="content seo webb ai content seo webb ai content seo webb ai content seo webb ai"></div>
+    <div class="band fill" data-dir="1" data-t="ai webb seo content ai webb seo content ai webb seo content ai webb seo content"></div>
+  </div>
+  <div class="svchead">
+    <h2>Saker jag har byggt</h2>
+    <p>Verktyg jag byggt med AI för att få bort det tråkiga ur contentjobbet. Och ett som hänger på väggen hemma.</p>
+  </div>
+  <div class="cards">
+    <article class="card" data-tilt><svg class="art" viewBox="0 0 240 110" aria-hidden="true"><rect x="8" y="8" width="50" height="94" rx="9" fill="#F2F5F8" fill-opacity=".1"/><rect x="14" y="16" width="38" height="20" rx="5" fill="#F2F5F8" fill-opacity="1"/><rect x="14" y="42" width="38" height="20" rx="5" fill="#639CC5" fill-opacity=".9"/><rect x="14" y="68" width="38" height="20" rx="5" fill="#639CC5" fill-opacity=".9"/><rect x="66" y="8" width="50" height="94" rx="9" fill="#F2F5F8" fill-opacity=".1"/><rect x="72" y="16" width="38" height="20" rx="5" fill="#639CC5" fill-opacity=".9"/><rect x="72" y="42" width="38" height="20" rx="5" fill="#639CC5" fill-opacity=".9"/><rect x="124" y="8" width="50" height="94" rx="9" fill="#F2F5F8" fill-opacity=".1"/><rect x="130" y="16" width="38" height="20" rx="5" fill="#639CC5" fill-opacity=".9"/><rect x="130" y="42" width="38" height="20" rx="5" fill="#639CC5" fill-opacity=".9"/><rect x="182" y="8" width="50" height="94" rx="9" fill="#F2F5F8" fill-opacity=".1"/><rect x="188" y="16" width="38" height="20" rx="5" fill="#639CC5" fill-opacity=".45"/><circle cx="46" cy="22" r="4" fill="#EB2F33"/></svg><h3>Arbetshubben</h3><p>En enda vy för hela arbetsdagen: att göra, pågår, schemalagt och klart, med innehållskalendern och dagens möten bredvid. Från varje kort startar jag flöden för video, översättning och manus.</p><span class="state">Arbetsyta</span></article>
+    <article class="card" data-tilt><svg class="art" viewBox="0 0 240 110" aria-hidden="true"><rect x="14" y="70" width="17" height="30" rx="4" fill="#639CC5" fill-opacity="0.45"/><rect x="41" y="54" width="17" height="46" rx="4" fill="#639CC5" fill-opacity="0.52"/><rect x="68" y="62" width="17" height="38" rx="4" fill="#639CC5" fill-opacity="0.59"/><rect x="95" y="40" width="17" height="60" rx="4" fill="#639CC5" fill-opacity="0.66"/><rect x="122" y="48" width="17" height="52" rx="4" fill="#639CC5" fill-opacity="0.73"/><rect x="149" y="26" width="17" height="74" rx="4" fill="#639CC5" fill-opacity="0.80"/><rect x="176" y="34" width="17" height="66" rx="4" fill="#639CC5" fill-opacity="0.87"/><rect x="203" y="12" width="17" height="88" rx="4" fill="#639CC5" fill-opacity="0.94"/><polyline points="22.5,62 49.5,46 76.5,54 103.5,32 130.5,40 157.5,18 184.5,26 211.5,4" fill="none" stroke="#F2F5F8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="211.5" cy="4" r="5" fill="#EB2F33"/></svg><h3>Datahubben</h3><p>Startsidan för teamets siffror. Tre dashboards för organiskt, influencers och annonser som hämtar sin data själva och uppdateras varje vecka.</p><span class="state">Dashboard</span></article>
+    <article class="card" data-tilt><svg class="art" viewBox="0 0 240 110" aria-hidden="true"><circle cx="20" cy="16" r="9" fill="#F2F5F8" fill-opacity="0.90"/><rect x="38" y="10" width="168" height="12" rx="6" fill="#F2F5F8" fill-opacity="1.00"/><circle cx="20" cy="41" r="9" fill="#F2F5F8" fill-opacity="0.72"/><rect x="38" y="35" width="128" height="12" rx="6" fill="#639CC5" fill-opacity="0.70"/><circle cx="20" cy="66" r="9" fill="#F2F5F8" fill-opacity="0.54"/><rect x="38" y="60" width="96" height="12" rx="6" fill="#639CC5" fill-opacity="0.55"/><circle cx="20" cy="91" r="9" fill="#F2F5F8" fill-opacity="0.36"/><rect x="38" y="85" width="58" height="12" rx="6" fill="#639CC5" fill-opacity="0.40"/><circle cx="218" cy="16" r="5" fill="#EB2F33"/></svg><h3>Influencer&shy;pulsen</h3><p>Sätter betyg på varje samarbete genom att väga vad det gett mot vad det kostat. Valfritt datumintervall, från en månad till hela samarbetet.</p><span class="state">Dashboard</span></article>
+    <article class="card" data-tilt><svg class="art" viewBox="0 0 240 110" aria-hidden="true"><rect x="62" y="10" width="34" height="7" rx="3.5" fill="#F2F5F8" fill-opacity=".55"/><rect x="105" y="10" width="34" height="7" rx="3.5" fill="#F2F5F8" fill-opacity=".55"/><rect x="148" y="10" width="34" height="7" rx="3.5" fill="#F2F5F8" fill-opacity=".55"/><rect x="191" y="10" width="34" height="7" rx="3.5" fill="#F2F5F8" fill-opacity=".55"/><circle cx="28" cy="38" r="9" fill="#F2F5F8" fill-opacity="0.90"/><rect x="62" y="27" width="34" height="21" rx="5" fill="#639CC5" fill-opacity="0.35"/><rect x="105" y="27" width="34" height="21" rx="5" fill="#639CC5" fill-opacity="0.6"/><rect x="148" y="27" width="34" height="21" rx="5" fill="#639CC5" fill-opacity="0.25"/><rect x="191" y="27" width="34" height="21" rx="5" fill="#639CC5" fill-opacity="0.45"/><circle cx="28" cy="64" r="9" fill="#F2F5F8" fill-opacity="0.70"/><rect x="62" y="53" width="34" height="21" rx="5" fill="#639CC5" fill-opacity="0.5"/><rect x="105" y="53" width="34" height="21" rx="5" fill="#F2F5F8" fill-opacity="1"/><rect x="148" y="53" width="34" height="21" rx="5" fill="#639CC5" fill-opacity="0.4"/><rect x="191" y="53" width="34" height="21" rx="5" fill="#639CC5" fill-opacity="0.3"/><circle cx="28" cy="90" r="9" fill="#F2F5F8" fill-opacity="0.50"/><rect x="62" y="79" width="34" height="21" rx="5" fill="#639CC5" fill-opacity="0.25"/><rect x="105" y="79" width="34" height="21" rx="5" fill="#639CC5" fill-opacity="0.45"/><rect x="148" y="79" width="34" height="21" rx="5" fill="#639CC5" fill-opacity="0.7"/><rect x="191" y="79" width="34" height="21" rx="5" fill="#639CC5" fill-opacity="0.55"/><circle cx="122" cy="63.5" r="5" fill="#EB2F33"/></svg><h3>Annons&shy;analysen</h3><p>Visar vilka annonser som faktiskt fungerar. Varje kreativ matchas mot sitt resultat och korsas på avsändare och budskap, så det syns vem som ska säga vad.</p><span class="state">Analys</span></article>
+    <article class="card" data-tilt><svg class="art" viewBox="0 0 240 110" aria-hidden="true"><rect x="92" y="5" width="56" height="100" rx="11" fill="#F2F5F8" fill-opacity=".1" stroke="#F2F5F8" stroke-width="2"/><path d="M113 34v22l18-11z" fill="#EB2F33"/><rect x="101" y="72" width="38" height="7" rx="3.5" fill="#F2F5F8"/><rect x="107" y="84" width="26" height="7" rx="3.5" fill="#639CC5"/><rect x="18" y="48.0" width="7" height="14" rx="3.5" fill="#639CC5" fill-opacity=".8"/><rect x="162" y="48.0" width="7" height="14" rx="3.5" fill="#639CC5" fill-opacity=".8"/><rect x="31" y="40.0" width="7" height="30" rx="3.5" fill="#639CC5" fill-opacity=".8"/><rect x="175" y="40.0" width="7" height="30" rx="3.5" fill="#639CC5" fill-opacity=".8"/><rect x="44" y="44.0" width="7" height="22" rx="3.5" fill="#639CC5" fill-opacity=".8"/><rect x="188" y="44.0" width="7" height="22" rx="3.5" fill="#639CC5" fill-opacity=".8"/><rect x="57" y="35.0" width="7" height="40" rx="3.5" fill="#639CC5" fill-opacity=".8"/><rect x="201" y="35.0" width="7" height="40" rx="3.5" fill="#639CC5" fill-opacity=".8"/><rect x="70" y="46.0" width="7" height="18" rx="3.5" fill="#639CC5" fill-opacity=".8"/><rect x="214" y="46.0" width="7" height="18" rx="3.5" fill="#639CC5" fill-opacity=".8"/></svg><h3>Reels-byggaren</h3><p>Råklipp in, färdig reel ut. Verktyget sätter en hook, synkar undertexterna mot rösten och klipper upp tempot.</p><span class="state">Video</span></article>
+    <article class="card" data-tilt><svg class="art" viewBox="0 0 240 110" aria-hidden="true"><g transform="rotate(-14 120 70)"><rect x="88" y="14" width="64" height="86" rx="9" fill="#639CC5" fill-opacity=".45"/></g><g transform="rotate(12 120 70)"><rect x="88" y="14" width="64" height="86" rx="9" fill="#639CC5" fill-opacity=".75"/></g><rect x="88" y="12" width="64" height="86" rx="9" fill="#F2F5F8"/><rect x="98" y="26" width="44" height="8" rx="4" fill="#03203D"/><rect x="98" y="40" width="30" height="8" rx="4" fill="#03203D" fill-opacity=".45"/><path d="M196 48l9 9 17-19" fill="none" stroke="#F2F5F8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 40l18 18m0-18l-18 18" stroke="#EB2F33" stroke-width="5" stroke-linecap="round"/></svg><h3>Idékortleken</h3><p>Tio nya contentidéer varje morgon, en i taget. Svep ja, nej eller kanske, så planeras de gillade in i kalendern med manus.</p><span class="state">Idéer</span></article>
+    <article class="card" data-tilt><svg class="art" viewBox="0 0 240 110" aria-hidden="true"><rect x="10" y="22" width="52" height="66" rx="8" fill="#F2F5F8"/><rect x="18" y="34" width="36" height="7" rx="3.5" fill="#03203D"/><rect x="18" y="47" width="24" height="7" rx="3.5" fill="#03203D" fill-opacity=".45"/><path d="M72 55h20m-7-7l7 7-7 7" fill="none" stroke="#EB2F33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="104" y="14" width="27" height="38" rx="6" fill="#639CC5" fill-opacity="0.95"/><text x="117.5" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#03203D">SV</text><rect x="137" y="14" width="27" height="38" rx="6" fill="#639CC5" fill-opacity="0.89"/><text x="150.5" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#03203D">EN</text><rect x="170" y="14" width="27" height="38" rx="6" fill="#639CC5" fill-opacity="0.83"/><text x="183.5" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#03203D">NO</text><rect x="203" y="14" width="27" height="38" rx="6" fill="#639CC5" fill-opacity="0.77"/><text x="216.5" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#03203D">DA</text><rect x="104" y="58" width="27" height="38" rx="6" fill="#639CC5" fill-opacity="0.71"/><text x="117.5" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#03203D">DE</text><rect x="137" y="58" width="27" height="38" rx="6" fill="#639CC5" fill-opacity="0.65"/><text x="150.5" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#03203D">NL</text><rect x="170" y="58" width="27" height="38" rx="6" fill="#639CC5" fill-opacity="0.59"/><text x="183.5" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#03203D">ES</text><rect x="203" y="58" width="27" height="38" rx="6" fill="#639CC5" fill-opacity="0.53"/><text x="216.5" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#03203D">CH</text></svg><h3>Lokaliserings&shy;flödet</h3><p>En karusell och en bildtext blir åtta språkversioner. Texten skrivs om för varje marknad och designen följer med. En enda karusell blev 48 animerade videor.</p><span class="state">Automation</span></article>
+    <article class="card" data-tilt><svg class="art" viewBox="0 0 240 110" aria-hidden="true"><line x1="12" x2="228" y1="28" y2="28" stroke="#F2F5F8" stroke-opacity=".14"/><line x1="12" x2="228" y1="55" y2="55" stroke="#F2F5F8" stroke-opacity=".14"/><line x1="12" x2="228" y1="82" y2="82" stroke="#F2F5F8" stroke-opacity=".14"/><polyline points="14,88 52,74 84,80 122,52 156,58 214,20" fill="none" stroke="#639CC5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 18l18 0 0 18" fill="none" stroke="#639CC5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="122" cy="52" r="6" fill="#EB2F33"/><rect x="14" y="12" width="46" height="24" rx="6" fill="#F2F5F8"/><text x="37" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#03203D">Mån</text></svg><h3>Trendspaningen</h3><p>Varje måndag morgon ligger en kort brief klar: veckans trender, vilka som passar nischen, vilka som ströks och en färdig hook att börja med.</p><span class="state">Automation</span></article>
+    <article class="card" data-tilt><svg class="art" viewBox="0 0 240 110" aria-hidden="true"><rect x="10" y="10" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><circle cx="23.5" cy="23.5" r="6" fill="#639CC5"/><rect x="10" y="41" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><rect x="10" y="72" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><rect x="42" y="10" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><circle cx="55.5" cy="23.5" r="6" fill="#F2F5F8"/><rect x="42" y="41" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><rect x="42" y="72" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><circle cx="55.5" cy="85.5" r="6" fill="#639CC5"/><rect x="74" y="10" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><rect x="74" y="41" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><circle cx="87.5" cy="54.5" r="6" fill="#EB2F33"/><rect x="74" y="72" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><rect x="106" y="10" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><circle cx="119.5" cy="23.5" r="6" fill="#639CC5"/><rect x="106" y="41" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><rect x="106" y="72" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><circle cx="119.5" cy="85.5" r="6" fill="#639CC5"/><rect x="138" y="10" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><circle cx="151.5" cy="23.5" r="6" fill="#EB2F33"/><rect x="138" y="41" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><rect x="138" y="72" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><circle cx="151.5" cy="85.5" r="6" fill="#F2F5F8"/><rect x="170" y="10" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><rect x="170" y="41" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><circle cx="183.5" cy="54.5" r="6" fill="#639CC5"/><rect x="170" y="72" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><rect x="202" y="10" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><circle cx="215.5" cy="23.5" r="6" fill="#F2F5F8"/><rect x="202" y="41" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/><rect x="202" y="72" width="27" height="27" rx="6" fill="#F2F5F8" fill-opacity=".1"/></svg><h3>Väggkalendern</h3><p>Ett hemmabygge: en pekskärm på väggen som samlar familjens kalender, veckomeny och rutiner, synkad mot Google Kalender.</p><span class="state">Hemma</span></article>
+  </div>
+  <p class="soon">Snart kommer AI-tjänster som du kan använda själv, direkt här på sidan.</p>
+</section>
+
+<style>
+.contact{display:grid;gap:clamp(28px,5vw,56px);justify-items:start;padding-bottom:clamp(80px,10vw,110px)}
+.contact h2{font-size:calc(clamp(2.6rem,9vw,8rem)*var(--dsz));line-height:.98;max-width:min(100%,1100px)}
+.magwrap{position:relative;width:100%;height:clamp(300px,50vh,460px)}
+@media (hover:none){.magwrap{height:auto}}
+.mag{width:clamp(130px,16vw,190px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;text-decoration:none;background:var(--red);color:#fff;font:700 clamp(1.2rem,2vw,1.6rem)/1 var(--body);display:grid;place-items:center;position:absolute;left:0;top:50%;margin-top:calc(clamp(130px,16vw,190px)/-2);will-change:transform}
+@media (hover:none){.mag{position:static;margin:0}}
+.mag span{display:block}
+.hint{position:absolute;right:0;bottom:0;margin:0;font-weight:600;font-size:1.0625rem;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.hint::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--red);margin-right:.55em}
+@media (hover:none){.hint{display:none}}
+.ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px 32px;width:100%;max-width:980px}
+.ways li{display:grid;gap:4px;border-top:1px solid color-mix(in srgb,var(--fg) 25%,transparent);padding-top:12px}
+.ways span{font-size:.8125rem;opacity:.75}
+.ways a{font-weight:600;font-size:1.0625rem;text-decoration:none;overflow-wrap:anywhere}
+.ways a:hover{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.25em}
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;width:100%;font-size:.875rem;border-top:1px solid color-mix(in srgb,var(--fg) 25%,transparent);padding-top:20px}
+</style>
+</main>
+
+<footer class="contact" data-scene="navy" id="kontakt">
+  <h2 data-lens>Har du en idé? Jag vill höra den.</h2>
+  <div class="magwrap"><a class="mag" id="hej" href="mailto:linuskandefelt@gmail.com"><span>Säg hej</span></a><p class="hint" id="hint" aria-hidden="true"></p></div>
+  <ul class="ways">
+    <li><span>Mejl</span><a href="mailto:linuskandefelt@gmail.com">linuskandefelt@gmail.com</a></li>
+    <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/linus-kandefelt/" rel="me noopener">linus-kandefelt</a></li>
+    <li><span>Instagram</span><a href="https://www.instagram.com/linuskan" rel="me noopener">@linuskan</a></li>
+    <li><span>TikTok</span><a href="https://www.tiktok.com/@linuskandefelt" rel="me noopener">@linuskandefelt</a></li>
+  </ul>
+  <div class="foot"><span>© 2026 Linus Kandefelt</span><a href="#top">Till toppen</a></div>
+</footer>
+
+<style>
+/* mobil: ligger sist så att den vinner över sektionernas egna regler */
+@media (max-width:700px){[data-scene]:not(.hero){padding-top:56px;padding-bottom:56px}.hero{padding-bottom:24px}.say{min-height:0;padding-top:40px}.contact h2{font-size:9.6vw;line-height:1.02;text-wrap:balance}.panel .bigword{font-size:13.5vw}.panel{flex-basis:80vw;gap:10px}.card .art{max-height:120px}.svchead{margin-bottom:24px}.bands{margin-bottom:36px}}
+</style>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById('hej');
+
+  /* rubriktypsnitt. ax = axlar som [i vila, vid muspekaren, när man scrollat förbi] */
+  var TYPE=[
+    {d:'"Climate Crisis"',ax:{YEAR:[1979,1979,2050]},dw:400,trk:'-.02em',dsz:.62,cap:.8}
+  ];
+  var T=TYPE[0],tbtns=[].slice.call(document.querySelectorAll('[data-type]')),remeasure=function(){};
+  var nameEl=document.querySelector('.name'),lines=[].slice.call(nameEl.querySelectorAll('.line'));
+  function fitName(){
+    root.style.setProperty('--nsz','1');
+    var w=1;lines.forEach(function(l){w=Math.max(w,l.offsetWidth);});
+    var n=Math.min(T.cap,nameEl.clientWidth*.96/w,innerHeight*.42/Math.max(1,nameEl.offsetHeight));
+    root.style.setProperty('--nsz',n.toFixed(3));
+  }
+  function refit(){fitName();remeasure();}
+  function applyType(i,save){
+    T=TYPE[i]||TYPE[0];var s=root.style;
+    s.setProperty('--display',T.d+',"Arial Black",system-ui,sans-serif');
+    s.setProperty('--dw',T.dw);s.setProperty('--dtrk',T.trk);s.setProperty('--dsz',T.dsz);s.setProperty('--dstyle',T.it||'normal');
+    tbtns.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.type===i));});
+    if(save){try{localStorage.setItem('lk-rubrik',String(i));}catch(e){}}
+    if(document.fonts&&document.fonts.load){document.fonts.load((T.it||'')+' '+T.dw+' 40px '+T.d).then(refit,function(){});}
+    refit();setTimeout(refit,450);
+  }
+  tbtns.forEach(function(b){b.addEventListener('click',function(){applyType(+b.dataset.type,true);});});
+  var saved=0;
+  applyType(saved,false);
+  addEventListener('resize',refit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refit);
+
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+
+  var clamp=function(v,a,b){return Math.min(b===undefined?1:b,Math.max(a===undefined?0:a,v));};
+  var lerp=function(a,b,t){return a+(b-a)*t;};
+  var scenes=[].slice.call(document.querySelectorAll('[data-scene]')).map(function(el){
+    var cs=getComputedStyle(el);
+    return {el:el,bg:cs.getPropertyValue('--bg').trim(),fg:cs.getPropertyValue('--fg').trim(),big:cs.getPropertyValue('--big').trim()};
+  });
+  root.classList.add('js');
+
+  var chars=[];
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    var t=el.textContent;el.textContent='';
+    t.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.textContent=c;el.appendChild(s);chars.push(s);});
+  });
+  var words=[];
+  document.querySelectorAll('[data-words]').forEach(function(el){
+    var parts=el.textContent.trim().split(/\s+/);el.textContent='';
+    parts.forEach(function(w,i){var s=document.createElement('span');s.textContent=w;el.appendChild(s);if(i<parts.length-1)el.appendChild(document.createTextNode(' '));else s.className='last';words.push(s);});
+    el.classList.add('split');
+  });
+
+  var hero=document.querySelector('.hero'),layers=[].slice.call(document.querySelectorAll('.layer'));
+  var sun=document.querySelector('.l-sun'),iris=document.querySelector('.iris'),me=document.querySelector('.l-me');
+  var say=document.querySelector('[data-words]');
+  var pin=document.querySelector('.pin'),track=pin.querySelector('.track'),panels=[].slice.call(pin.querySelectorAll('.panel')),bar=pin.querySelector('.bar i');
+  var bands=[].slice.call(document.querySelectorAll('.band'));
+  var cardsEl=document.querySelector('.cards'),cards=[].slice.call(cardsEl.querySelectorAll('.card'));
+  var maxX=0,pinned=false;
+
+  function measure(){
+    pinned=innerWidth>=760&&innerHeight>=520;
+    pin.classList.toggle('is-pinned',pinned);
+    if(pinned){track.style.transform='';maxX=Math.max(0,track.scrollWidth-innerWidth);pin.style.height=(maxX+innerHeight)+'px';}
+    else{pin.style.height='';track.style.transform='';panels.forEach(function(p){p.firstElementChild.style.transform='';});}
+  }
+  remeasure=measure;measure();
+
+  /* markör med svans: varje boll jagar den framför, så svansen sträcks ut med farten */
+  var TN=12,tail=[];
+  for(var ti=0;ti<TN;ti++){var te=document.createElement('div');te.className='tr';te.setAttribute('aria-hidden','true');document.body.appendChild(te);tail.push({el:te,x:0,y:0});}
+
+  var tmx=0,tmy=0,mx=0,my=0,px=-9999,py=-9999,cs=1,cbig=false,hasPtr=false,ax=0,ay=0,lastMove=0;
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  addEventListener('pointermove',function(e){
+    if(!fine||e.pointerType==='touch')return;
+    tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;px=e.clientX;py=e.clientY;
+    if(Math.hypot(px-ax,py-ay)>8){ax=px;ay=py;lastMove=performance.now();}
+    if(!hasPtr){hasPtr=true;tail.forEach(function(t){t.x=px;t.y=py;t.el.style.opacity='1';});}
+  });
+  document.addEventListener('pointerover',function(e){cbig=!!(e.target.closest&&e.target.closest('a,button,[data-tilt]'));});
+
+  /* vattendroppe: en osynlig lins runt muspekaren som buktar ut rubrikerna */
+  /* Safari klarar inte SVG-filtret på HTML-text (texten försvinner), så där står linsen över */
+  var ua=navigator.userAgent,isSafari=/AppleWebKit/.test(ua)&&!/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|OPR\/|Android/.test(ua);
+  var lensEls=isSafari?[]:[].slice.call(document.querySelectorAll('[data-lens]')),lensMap=document.getElementById('lensmap'),lensDisp=document.getElementById('lensdisp'),lensOn=null,LS=.34;
+  (function(){
+    var n=256,cv=document.createElement('canvas');cv.width=cv.height=n;var cx2=cv.getContext('2d'),im=cx2.createImageData(n,n),dd=im.data;
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+      var nx=(x+.5)/n*2-1,ny=(y+.5)/n*2-1,r2=nx*nx+ny*ny,k=r2<1?(1-r2):0,o=(y*n+x)*4,rr=Math.sqrt(r2);
+      dd[o]=Math.round(255*(.5-.5*nx*k));dd[o+1]=Math.round(255*(.5-.5*ny*k));dd[o+2]=128;dd[o+3]=Math.round(255*clamp((1-rr)/.06));
+    }
+    cx2.putImageData(im,0,0);var url=cv.toDataURL('image/png');
+    document.getElementById('lensblur').setAttribute('stdDeviation',Math.max(.6,1.7/(window.devicePixelRatio||1)).toFixed(2));
+    lensMap.setAttribute('href',url);lensMap.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',url);
+  })();
+  function lens(vw){
+    var pick=null,pr=null,LR=clamp(vw*.13,120,210);
+    if(hasPtr)for(var i=0;i<lensEls.length;i++){
+      var r=lensEls[i].getBoundingClientRect();
+      if(px>r.left-LR*.6&&px<r.right+LR*.6&&py>r.top-LR*.6&&py<r.bottom+LR*.6){pick=lensEls[i];pr=r;break;}
+    }
+    if(pick!==lensOn){if(lensOn)lensOn.style.filter='';lensOn=pick;if(pick)pick.style.filter='url(#lens)';}
+    if(pick){
+      lensMap.setAttribute('x',(px-pr.left-LR).toFixed(1));lensMap.setAttribute('y',(py-pr.top-LR).toFixed(1));
+      lensMap.setAttribute('width',(LR*2).toFixed(0));lensMap.setAttribute('height',(LR*2).toFixed(0));
+      lensDisp.setAttribute('scale',(2*LS*LR).toFixed(0));
+    }
+  }
+
+  var last=scrollY,vel=0,current=null,rects=[];
+  function frame(now){
+    var sy=scrollY,vh=innerHeight,vw=innerWidth;
+    vel=lerp(vel,sy-last,.14);last=sy;
+    mx=lerp(mx,tmx,.07);my=lerp(my,tmy,.07);
+
+    if(hasPtr){
+      cs=lerp(cs,cbig?2.6:1,.18);
+      var lx=px,ly=py;
+      for(var t=0;t<TN;t++){
+        var o=tail[t],f=t===0?.55:.42-t*.012;
+        o.x=lerp(o.x,lx,f);o.y=lerp(o.y,ly,f);
+        var gap=Math.hypot(o.x-lx,o.y-ly);
+        var sc=t===0?cs:(1-t/TN)*.85*clamp(Math.hypot(o.x-px,o.y-py)/(10+t*3));
+        o.el.style.transform='translate3d('+o.x.toFixed(1)+'px,'+o.y.toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
+        lx=o.x;ly=o.y;
+      }
+    }
+
+    lens(vw);
+    ball(now);
+
+    var mid=vh*.55,active=scenes[0];
+    for(var i=0;i<scenes.length;i++){var r=scenes[i].el.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){active=scenes[i];break;}}
+    if(active!==current){current=active;var b=document.body.style;b.setProperty('--gbg',active.bg);b.setProperty('--gfg',active.fg);b.setProperty('--gbig',active.big);b.color=active.fg;}
+
+    /* hero */
+    var hh=hero.offsetHeight;
+    if(sy<hh){
+      var hp=clamp(sy/(hh*.85));
+      hero.style.setProperty('--fade',(1-clamp(hp*3.2)).toFixed(2));
+      me.style.opacity=(1-clamp((hp-.1)/.45)).toFixed(2);
+      var qx=px,qy=py,nr=nameEl.getBoundingClientRect();
+      for(var c=0;c<chars.length;c++)rects[c]=chars[c].getBoundingClientRect();
+      var R=Math.max(110,vw*.1);
+      for(c=0;c<chars.length;c++){
+        var rc=rects[c],dx=rc.left+rc.width/2-qx,dy=rc.top+rc.height/2-qy;
+        var g=Math.exp(-(dx*dx+dy*dy)/(R*R))*(1-clamp(hp*2.5));
+        if(T.ax){var fv=[];for(var ax in T.ax){var v=T.ax[ax];fv.push('"'+ax+'" '+lerp(lerp(v[0],v[2],hp),v[1],g).toFixed(0));}chars[c].style.fontVariationSettings=fv.join(',');}
+        else chars[c].style.fontVariationSettings='normal';
+        var k=((c*53)%10)/10,rot=(((c*29)%11)-5)*5*hp,lift=T.ax?0:-g*rc.height*.12;
+        chars[c].style.transform='translate3d(0,'+(lift-hp*vh*(.08+k*.5)).toFixed(1)+'px,0) rotate('+rot.toFixed(2)+'deg)';
+      }
+      for(var l=0;l<layers.length;l++){
+        var sp=+layers[l].dataset.speed,d=-sp*70+(sp>0?-12:0);
+        layers[l].style.transform='translate3d('+(mx*d).toFixed(1)+'px,'+(sy*sp+my*d).toFixed(1)+'px,0)';
+      }
+      var sr0=sun.getBoundingClientRect(),ip=clamp((hp-.22)/.72);ip=ip*ip;
+      var ix=sr0.left+sr0.width/2,iy=sr0.top+sr0.height/2;
+      iris.style.clipPath='circle('+(sr0.width/2+ip*(Math.hypot(vw,vh)+Math.abs(iy)+200)).toFixed(1)+'px at '+ix.toFixed(1)+'px '+iy.toFixed(1)+'px)';
+      iris.style.visibility='visible';
+    }else iris.style.visibility='hidden';
+
+    var sr=say.getBoundingClientRect();
+    if(sr.top<vh&&sr.bottom>0){
+      var p=clamp((vh*.82-sr.top)/(sr.height+vh*.3))*words.length;
+      for(var w=0;w<words.length;w++)words[w].style.opacity=lerp(.25,1,clamp(p-w)).toFixed(2);
+    }
+
+    if(pinned){
+      var pr=pin.getBoundingClientRect(),pp=clamp(-pr.top/Math.max(1,pin.offsetHeight-vh)),x=pp*maxX;
+      track.style.transform='translate3d('+(-x).toFixed(1)+'px,0,0)';
+      bar.style.transform='scaleX('+pp.toFixed(3)+')';
+      for(var n=0;n<panels.length;n++){
+        var pc=panels[n].offsetLeft+panels[n].offsetWidth/2-x-vw/2;
+        panels[n].firstElementChild.style.transform='translate3d('+(pc*.22).toFixed(1)+'px,0,0)';
+      }
+    }
+
+    var sk=clamp(vel*.35,-14,14);
+    for(var q=0;q<bands.length;q++){
+      var br=bands[q].parentNode.getBoundingClientRect();
+      if(br.top<vh&&br.bottom>0){
+        var dir=+bands[q].dataset.dir,off=(vh-br.top)*.55;
+        bands[q].style.transform='translate3d('+(dir<0?-off:off-bands[q].scrollWidth*.45).toFixed(1)+'px,0,0) skewX('+(-sk*dir).toFixed(2)+'deg)';
+      }
+    }
+
+    var cr=cardsEl.getBoundingClientRect();
+    if(cr.top<vh*1.2&&cr.bottom>-200){
+      var tt=clamp((vh*.98-cr.top)/(vh*.55));tt=1-Math.pow(1-tt,3);
+      if(cardsEl.offsetWidth<620)tt=1;
+      var ccx=cardsEl.offsetWidth/2,mid2=(cards.length-1)/2;
+      for(var a=0;a<cards.length;a++){
+        var st=cards[a].style;
+        st.setProperty('--dx',((ccx-(cards[a].offsetLeft+cards[a].offsetWidth/2))*(1-tt)).toFixed(1)+'px');
+        st.setProperty('--dy',((1-tt)*(140+a*10)).toFixed(1)+'px');
+        st.setProperty('--dr',((a-mid2)*9*(1-tt)).toFixed(2)+'deg');
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  cards.forEach(function(card){
+    card.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch')return;
+      var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      card.classList.remove('ease');
+      card.style.setProperty('--rx',((.5-y)*16).toFixed(2)+'deg');
+      card.style.setProperty('--ry',((x-.5)*20).toFixed(2)+'deg');
+      card.style.setProperty('--gx',(x*100).toFixed(1)+'%');
+      card.style.setProperty('--gy',(y*100).toFixed(1)+'%');
+    });
+    card.addEventListener('pointerleave',function(){
+      card.classList.add('ease');card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');card.style.setProperty('--gy','-40%');
+      setTimeout(function(){card.classList.remove('ease');},520);
+    });
+  });
+
+  /* bollen flyr medan muspekaren rör sig, och svävar fram när den hålls stilla */
+  var arena=document.querySelector('.magwrap'),bx=null,by=0,bvx=0,bvy=0,gx=0,gy=0,picked=0;
+  var hint=document.getElementById('hint'),HINTS=['Den som väntar på något gott…','Tålamod är en dygd!'],chase=0,hinted=false,hn=0;
+  function ball(now){
+    var ar=arena.getBoundingClientRect();
+    if(ar.bottom<-50||ar.top>innerHeight+50)return;
+    var bw=btn.offsetWidth,maxX=Math.max(0,ar.width-bw),maxY=Math.max(0,ar.height-btn.offsetHeight);
+    if(bx===null){bx=gx=0;by=gy=maxY/2;}
+    var dt=clamp((now-(ball.t||now))/16.7,.25,3);ball.t=now;
+    var inside=hasPtr&&maxY>20&&px>ar.left-30&&px<ar.right+30&&py>ar.top-30&&py<ar.bottom+30;
+    var still=now-lastMove>130,focused=document.activeElement===btn,creep=false;
+    var lx=px-ar.left,ly=py-ar.top,d=Math.hypot(bx+bw/2-lx,by+bw/2-ly),k=.02,damp=.85;
+    if(inside&&!still&&!focused){
+      if(d<bw/2+120&&now-picked>380){
+        var best=-1;
+        for(var i=0;i<14;i++){
+          var an=Math.random()*6.283,hop=170+Math.random()*110,cx=clamp(bx+Math.cos(an)*hop,0,maxX),cy=clamp(by+Math.sin(an)*hop,0,maxY),cd=Math.hypot(cx+bw/2-lx,cy+bw/2-ly);
+          if(cd>best){best=cd;gx=cx;gy=cy;}
+        }
+        picked=now;
+      }
+      btn.style.pointerEvents='none';chase+=dt*16.7;
+    }else if(inside&&still&&!focused){
+      gx=lx-bw/2;gy=ly-bw/2;creep=true;
+      btn.style.pointerEvents=d<bw*.42?'':'none';
+      if(d<bw*.42)chase=0;
+    }else{
+      chase=0;
+      gx=0;gy=maxY/2;k=.008;damp=.84;btn.style.pointerEvents='';
+    }
+    /* ledtråd efter några sekunders jakt */
+    if(chase>3500&&!hinted){hint.textContent=HINTS[hn++%HINTS.length];hint.style.opacity='1';hinted=true;}
+    else if(chase===0&&hinted){hint.style.opacity='0';hinted=false;}
+    gx=clamp(gx,0,maxX);gy=clamp(gy,0,maxY);
+    if(creep){
+      /* smyger: jämn, låg fart som mjuknar sista biten */
+      var ex=gx-bx,ey=gy-by,ed=Math.hypot(ex,ey)||1,sp=Math.min(1.7,ed*.03)*dt;
+      bvx=lerp(bvx,ex/ed*sp,.06);bvy=lerp(bvy,ey/ed*sp,.06);
+    }else{bvx=(bvx+(gx-bx)*k)*damp;bvy=(bvy+(gy-by)*k)*damp;}
+    bx+=bvx;by+=bvy;
+    btn.style.transform='translate3d('+bx.toFixed(1)+'px,'+(by-maxY/2).toFixed(1)+'px,0)';
+  }
+})();
+</script>
+</body>
+</html>

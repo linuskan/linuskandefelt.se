@@ -1,0 +1,33 @@
+# Linus Kandefelt
+
+> Linus Kandefelt arbetar med content och sociala medier och bygger AI-verktyg som tar bort det tråkiga jobbet för contentteam. Det här är hans personliga webbplats, linuskandefelt.se.
+
+## Vad Linus gör
+
+- Content: reels, karuseller och texter för sociala medier, från idé och manus till klipp, textning och bildtext.
+- SEO: sökordsanalys, struktur och texter som svarar på frågor folk faktiskt ställer.
+- Webb: landningssidor och sajter med tydlig tanke.
+- AI: verktyg och automatiska flöden, till exempel dashboards som uppdaterar sig själva, video som textas automatiskt och innehåll som lokaliseras till flera språk.
+
+## Saker Linus har byggt
+
+- Arbetshubben: en vy för hela arbetsdagen med att göra-lista, innehållskalender och möten, där flöden för video, översättning och manus startas från varje kort.
+- Datahubben: startsida för ett teams siffror, med dashboards för organiskt, influencers och annonser som uppdateras varje vecka.
+- Influencerpulsen: sätter betyg på influencersamarbeten genom att väga vad de gett mot vad de kostat.
+- Annonsanalysen: matchar varje annonskreativ mot sitt resultat och korsar avsändare mot budskap.
+- Reels-byggaren: gör ett råklipp till en färdig reel med hook och synkade undertexter.
+- Idékortleken: tio nya contentidéer varje morgon som sveps ja, nej eller kanske.
+- Lokaliseringsflödet: gör en karusell och en bildtext till åtta språkversioner.
+- Trendspaningen: en automatisk trendbrief varje måndag morgon.
+- Väggkalendern: en pekskärm hemma som samlar familjens kalender, veckomeny och rutiner.
+
+## Länkar
+
+- [Startsida](https://linuskandefelt.se/): presentation, exempel och kontakt
+
+## Kontakt
+
+- Mejl: linuskandefelt@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/linus-kandefelt/)
+- [Instagram](https://www.instagram.com/linuskan)
+- [TikTok](https://www.tiktok.com/@linuskandefelt)
