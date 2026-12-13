@@ -82,7 +82,7 @@ html.js .l-sun{visibility:hidden}
 .l-pip{width:clamp(14px,1.6vw,22px);aspect-ratio:1;border-radius:50%;background:var(--red);left:30%;top:22%}
 .l-dots{--o:.45;width:clamp(110px,15vw,200px);aspect-ratio:1;left:-2vw;top:24%;background:radial-gradient(circle,var(--white) 2px,transparent 2.5px) 0 0/18px 18px}
 .hero>.l-me{opacity:1;right:max(-3vw,-40px);bottom:0;height:min(94%,860px);width:auto;max-width:none;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(#000 70%,rgba(0,0,0,1.000) 70.0%,rgba(0,0,0,0.957) 73.4%,rgba(0,0,0,0.844) 76.8%,rgba(0,0,0,0.684) 80.1%,rgba(0,0,0,0.500) 83.5%,rgba(0,0,0,0.316) 86.9%,rgba(0,0,0,0.156) 90.2%,rgba(0,0,0,0.043) 93.6%,rgba(0,0,0,0.000) 97.0%);mask-image:linear-gradient(#000 70%,rgba(0,0,0,1.000) 70.0%,rgba(0,0,0,0.957) 73.4%,rgba(0,0,0,0.844) 76.8%,rgba(0,0,0,0.684) 80.1%,rgba(0,0,0,0.500) 83.5%,rgba(0,0,0,0.316) 86.9%,rgba(0,0,0,0.156) 90.2%,rgba(0,0,0,0.043) 93.6%,rgba(0,0,0,0.000) 97.0%)}
-@media (max-width:700px){.hero{min-height:0;padding-top:min(104vw,470px)}.hero>.l-me{height:auto;width:min(96vw,440px);right:-8vw;bottom:auto;top:56px}.l-disc{width:120vw;right:-40vw;top:2%}.l-ring{right:auto;left:8vw;top:120px}.l-sun{left:14vw;top:250px}.l-pip{left:30vw;top:96px}.l-dots{top:300px}.hero>.top{padding-top:14px;font-size:.875rem}.top nav{gap:4px 16px}}
+@media (max-width:700px){.hero{min-height:0;padding-top:min(104vw,470px)}.hero>.l-me{height:auto;width:min(96vw,440px);right:-8vw;bottom:auto;top:56px}.l-disc{width:120vw;right:-40vw;top:2%}.l-ring{right:auto;left:25vw;top:128px}.l-sun{left:14vw;top:250px}.l-pip{left:37vw;top:96px}.l-dots{top:300px}.hero>.top{padding-top:14px;font-size:.875rem}.top nav{gap:4px 16px}}
 .hello{font-size:clamp(1.05rem,2vw,1.4rem);max-width:30ch}
 .name{font-size:calc(clamp(3.4rem,15.4vw,15rem)*var(--nsz,.8));line-height:.9;font-style:var(--dstyle)}
 .name span.line{display:block;width:max-content;white-space:nowrap}
@@ -230,6 +230,16 @@ html.js .pin.is-pinned .bar{display:block}
 <style>
 /* mobil: ligger sist så att den vinner över sektionernas egna regler */
 @media (max-width:700px){[data-scene]:not(.hero){padding-top:56px;padding-bottom:56px}.hero{padding-bottom:24px}.say{min-height:0;padding-top:40px}.contact h2{font-size:9.6vw;line-height:1.02;text-wrap:balance}.panel .bigword{font-size:13.5vw}.panel{flex-basis:80vw;gap:10px}.card .art{max-height:120px}.svchead{margin-bottom:24px}.bands{margin-bottom:36px}}
+/* mobil: efternamnet står lodrätt längs vänsterkanten och rullar in underifrån */
+@media (max-width:700px){
+.hero{--nm:min(15.4vw,66px);--vt:calc(var(--nm)*.9 + 22px)}
+.name{position:relative;font-size:var(--nm);padding-left:var(--vt)}
+.hello{padding-left:var(--vt)}
+.name .line:nth-child(2){position:absolute;left:0;bottom:0;width:auto;writing-mode:vertical-rl;transform:rotate(180deg)}
+.name .line:nth-child(2) .ch{animation:vrise .9s cubic-bezier(.2,.8,.2,1) both}
+}
+@media (max-width:389px){.hero{--nm:13.8vw}}
+@keyframes vrise{from{translate:0 -1.1em;opacity:0}to{translate:0 0;opacity:1}}
 </style>
 
 <script>
@@ -275,10 +285,10 @@ html.js .pin.is-pinned .bar{display:block}
   });
   root.classList.add('js');
 
-  var chars=[];
+  var chars=[],vchar=[],mqV=matchMedia('(max-width:700px)');
   document.querySelectorAll('[data-split]').forEach(function(el){
     var t=el.textContent;el.textContent='';
-    t.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.textContent=c;el.appendChild(s);chars.push(s);});
+    t.split('').forEach(function(c,i){var s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.textContent=c;s.style.animationDelay=(250+i*55)+'ms';el.appendChild(s);chars.push(s);vchar.push(el===lines[1]);});
   });
   var words=[];
   document.querySelectorAll('[data-words]').forEach(function(el){
@@ -386,7 +396,8 @@ html.js .pin.is-pinned .bar{display:block}
         if(T.ax){var fv=[];for(var ax in T.ax){var v=T.ax[ax];fv.push('"'+ax+'" '+lerp(lerp(v[0],v[2],hp),v[1],g).toFixed(0));}chars[c].style.fontVariationSettings=fv.join(',');}
         else chars[c].style.fontVariationSettings='normal';
         var k=((c*53)%10)/10,rot=(((c*29)%11)-5)*5*hp,lift=T.ax?0:-g*rc.height*.12;
-        chars[c].style.transform='translate3d(0,'+(lift-hp*vh*(.08+k*.5)).toFixed(1)+'px,0) rotate('+rot.toFixed(2)+'deg)';
+        var sg=(vchar[c]&&mqV.matches)?-1:1;
+        chars[c].style.transform='translate3d(0,'+(sg*(lift-hp*vh*(.08+k*.5))).toFixed(1)+'px,0) rotate('+rot.toFixed(2)+'deg)';
       }
       for(var l=0;l<layers.length;l++){
         var sp=+layers[l].dataset.speed,d=-sp*70+(sp>0?-12:0);
