@@ -294,6 +294,13 @@ html.js .pin.is-pinned .bar{display:block}
 /* 9 Väggkalendern: markeringar poppar in */
 .cards>.card:nth-child(9) .art>circle{animation:pop 6s ease-out infinite;--st:60ms}
 }
+
+/* mobil: korten läggs på hög, varje nytt kort glider upp över det förra */
+@media (max-width:700px){
+.cards{display:block;perspective:none}
+.cards>.card{position:sticky;top:calc(76px + var(--k,0)*12px);margin-bottom:26px;box-shadow:0 -10px 24px -12px rgba(0,0,0,.45)}
+.cards>.card:last-child{margin-bottom:0}
+}
 </style>
 
 <script>
@@ -359,6 +366,7 @@ html.js .pin.is-pinned .bar{display:block}
   var cardsEl=document.querySelector('.cards'),cards=[].slice.call(cardsEl.querySelectorAll('.card'));
   var maxX=0,pinned=false;
   /* byggkorten: animationerna körs bara när kortet syns */
+  cards.forEach(function(c,i){c.style.setProperty('--k',i);});
   cards.forEach(function(card){var art=card.querySelector('.art');if(!art)return;[].forEach.call(art.children,function(el,i){el.style.setProperty('--n',i+1);});});
   if('IntersectionObserver' in window){var cio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('live',e.isIntersecting);});},{rootMargin:'60px'});cards.forEach(function(c){cio.observe(c);});}
 
